@@ -1,46 +1,37 @@
-from ai.llm import chat
-from config import SYSTEM_PROMPT
-
-"""
-Handles the conversation between the LLM and the user
-"""
+from typing import List, Dict, Any
+from .agent import Agent
+from prompts import SYSTEM_PROMPT
 
 class StudentAssistant:
 
     def __init__(self):
-        self.chat_history = [
+        self.agent = Agent()
+
+
+    def process_chat(self, user_message: str, history: List[Dict[str, Any]]) -> str:
+
+        messages = [
             {
                 "role": "system",
-                "content": SYSTEM_PROMPT,
+                "content": SYSTEM_PROMPT
             }
         ]
 
-    def send_message(self, user_message: str) -> str:
-        self.chat_history.append(
+        for message in history:
+            messages.append(
+                {
+                    "role": message["role"],
+                    "content": message["content"]
+                }
+            )
+
+        messages.append(
             {
                 "role": "user",
                 "content": user_message
             }
         )
 
-        assistant_response = chat(self.chat_history)
+        response = self.agent.run(messages)
 
-        self.chat_history.append(
-            {
-                "role": "assistant",
-                "content": assistant_response
-            }
-        )
-
-        return assistant_response
-    
-    def get_chat_history(self):
-        return self.chat_history
-    
-    def clear_chat_history(self):
-        self.chat_history = [
-            {
-                "role": "system",
-                "content": SYSTEM_PROMPT,
-            }
-        ]
+        return response

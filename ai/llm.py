@@ -1,26 +1,32 @@
+from typing import List, Dict, Any, Generator
 from ollama import Client
+from config import OLLAMA_BASE_URL, OLLAMA_MODEL
 
-from config import (
-    OLLAMA_HOST,
-    MODEL_NAME,
-    TEMPERATURE,
-    SYSTEM_PROMPT
-)
-
-client = Client(host= OLLAMA_HOST)
-
-def chat(messages: list) -> str:
-    """
-    Sends user message to the llm and returns with the llm response 
-    """
+class LLMService:
     
-    response = client.chat(
-        model= MODEL_NAME,
-        messages= messages,
-        options= {
-            "temperature": TEMPERATURE
-        },
-    )
+    def __init__(self):
+        self.client = Client(host= OLLAMA_BASE_URL)
+        self.model = OLLAMA_MODEL
 
+    
+    def chat(self, messages: List[Dict[str, any]], tools: List[Dict[str, any]]= None) -> Dict[str, any]:
 
-    return response["message"]["content"]
+        response = self.client.chat(
+            model = self.model,
+            messages = messages,
+            tools = tools,
+            stream = False
+        )
+
+        return response
+    
+
+    def chat_stream(self, messages: List[Dict[str, Any]], tools: List[Dict[str, Any]] = None) -> Generator:
+        stream = self.client.chat(
+            model = self.model,
+            messages = messages,
+            tools = tools,
+            stream = True
+        )
+
+        return stream

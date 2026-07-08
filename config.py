@@ -1,26 +1,18 @@
-"""
-Applicaation configuation 
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 
-This files serves the purpose of abstraction layer for the app settings like the ai model, server, url etc.
-"""
+load_dotenv()
 
-# Ollama Configurations 
+BASE_DIR = Path(__file__).parent.absolute()
 
-OLLAMA_HOST = "http://localhost:11434" 
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b")
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 
-MODEL_NAME = "qwen3:4b"
+# Paths
+DATA_DIR = BASE_DIR / "data"
+CHROMA_PERSIST_DIRECTORY = os.getenv("CHROMA_PERSIST_DIRECTORY", str(DATA_DIR / "chroma"))
 
-
-# Model Parameters
-
-TEMPERATURE = 0.7
-
-MAX_TOKENS = 1024
-
-
-# Application configurations
-
-SYSTEM_PROMPT = (
-    "You are an AI Student Assistant."
-    "Help students learn by giving clear, accurate, and educational explanations."
-)
+# Ensure data directories exist
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+Path(CHROMA_PERSIST_DIRECTORY).mkdir(parents=True, exist_ok=True)
