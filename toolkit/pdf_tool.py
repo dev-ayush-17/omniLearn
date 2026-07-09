@@ -43,11 +43,12 @@ class PDFTool(BaseTool):
         try:
             text = ""
             with open(file_path, "rb") as file:
-                reader = PyPDF2._reader(file)
-
-                for page_num in range(len(reader.pages)):
-                    page = reader.pages[page_num]
-                    text += page.extract_text() + "\n"
+                # Use the public PdfReader API
+                reader = PyPDF2.PdfReader(file)
+                for page in reader.pages:
+                    page_text = page.extract_text()
+                    if page_text:
+                        text += page_text + "\n"
 
             max_chars = 4000
             if len(text) > max_chars:

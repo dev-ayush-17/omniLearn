@@ -43,4 +43,4 @@ class SummarizerTool(BaseTool):
             return data.get("response", "No summary generated")
         
         except Exception as error:
-            return f"Error summarizing text: {e}"
+            return f"Error summarizing text: {error}"

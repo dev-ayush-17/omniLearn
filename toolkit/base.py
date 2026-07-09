@@ -46,13 +46,10 @@ class BaseTool(ABC):
         """
         returns the tool definition in the format expected by function calling
         """
-
+        # Return a plain function definition matching typical function-calling schemas
         return {
-            "type": "function",
-            "function": {
-                "name": self.name,
-                "description": self.desc,
-                "parameters": self.parameters,
-            },
+            "name": self.name,
+            "description": self.desc,
+            "parameters": self.parameters,
         }
 
